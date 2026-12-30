@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  .container-max {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-padding {
+    padding: 4rem 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-padding {
+      padding: 4rem 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding: 4rem 2rem;
+    }
+  }
+
+  .btn-primary {
+    background: linear-gradient(to right, #4f46e5, #0d9488);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 1rem;
+    padding: 0.75rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 28px rgba(79, 70, 229, 0.45);
+    transform: scale(1.03);
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #4338ca;
+    font-weight: 600;
+    border-radius: 1rem;
+    border: 2px solid #c7d2fe;
+    padding: 0.75rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #eef2ff;
+    border-color: #818cf8;
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, #4f46e5, #0d9488);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .upload-area {
+    border: 2px dashed #4f46e5;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #qr-standee-printable,
+  #qr-standee-printable * {
+    visibility: visible !important;
+  }
+
+  #qr-standee-printable {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    height: fit-content !important;
+    box-shadow: none !important;
+    border: 2px solid #4338ca !important;
+    background: #ffffff !important;
+    padding: 24px !important;
+  }
+}
