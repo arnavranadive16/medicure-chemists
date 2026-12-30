@@ -21,18 +21,18 @@ export default function QrStandeeModal({ isOpen, onClose }: QrStandeeModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-dark/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-dark/65 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="standee-modal-title"
     >
-      <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-100">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-200">
         {/* Modal Header (hidden on print) */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 bg-gray-50">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-primary-600" />
-            <h3 id="standee-modal-title" className="font-outfit font-bold text-base text-dark">
-              Counter QR Standee Preview
+            <ShieldCheck className="w-4 h-4 text-primary-600" />
+            <h3 id="standee-modal-title" className="font-outfit font-bold text-sm text-dark">
+              Counter QR Standee (A5 / Counter Print)
             </h3>
           </div>
           <button
@@ -41,91 +41,113 @@ export default function QrStandeeModal({ isOpen, onClose }: QrStandeeModalProps)
             className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-200 transition-colors"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Printable Standee Card */}
-        <div className="p-6 max-h-[75vh] overflow-y-auto">
+        {/* Printable Counter Standee */}
+        <div className="p-5 max-h-[76vh] overflow-y-auto bg-gray-100/70">
           <div
             id="qr-standee-printable"
-            className="rounded-3xl border-2 border-primary-600 bg-white p-6 text-center shadow-card"
+            className="rounded-2xl border-2 border-dark bg-white text-center overflow-hidden shadow-md"
           >
-            <div className="bg-gradient-to-r from-primary-600 to-cyan-600 text-white rounded-2xl py-2.5 px-4 mb-5">
-              <p className="text-[11px] font-bold uppercase tracking-widest opacity-90">
-                UP FSDA Circular {storeConfig.fsda.circularNumber}
+            {/* Official Regulatory Masthead */}
+            <div className="bg-dark text-white px-5 py-3.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-300">
+                UP FSDA Mandatory Public Disclosure
               </p>
-              <p className="font-outfit font-bold text-base mt-0.5">
-                Scan for Live Licence &amp; Weekly Stock
+              <p className="font-outfit font-bold text-sm tracking-wide mt-0.5">
+                Circular No. {storeConfig.fsda.circularNumber}
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-2 mb-1">
-              <img src="/logo.svg" alt="" className="w-7 h-7" />
-              <h4 className="font-outfit font-bold text-xl text-dark">
-                {storeConfig.storeName}
-              </h4>
+            {/* Store Identity */}
+            <div className="px-5 py-4 border-b border-gray-200">
+              <div className="flex items-center justify-center gap-2.5">
+                <img src="/logo.svg" alt="" className="w-7 h-7" />
+                <h4 className="font-outfit font-extrabold text-xl tracking-tight text-dark uppercase">
+                  {storeConfig.storeName}
+                </h4>
+              </div>
+              <p className="text-[11px] font-medium text-gray-500 mt-1">
+                Est. {storeConfig.establishedYear} • {storeConfig.timings} •{' '}
+                {storeConfig.address.sector}, {storeConfig.address.city}
+              </p>
             </div>
-            <p className="text-xs text-gray-500 mb-4">
-              Est. {storeConfig.establishedYear} • {storeConfig.timings}
-            </p>
 
-            {/* QR Code */}
-            <div className="inline-flex flex-col items-center p-4 bg-white rounded-2xl border-2 border-dashed border-sky-400 mb-4">
-              <QRCodeSVG
-                value={targetUrl}
-                size={180}
-                level="H"
-                fgColor="#3730a3"
-                bgColor="#ffffff"
-              />
-              <span className="mt-2.5 text-[11px] font-mono text-primary-700 break-all max-w-[220px]">
+            {/* Crisp High-Contrast QR Block */}
+            <div className="px-5 py-5 bg-slate-50/70 flex flex-col items-center">
+              <div className="bg-white p-3.5 rounded-xl border border-gray-300 shadow-sm">
+                <QRCodeSVG
+                  value={targetUrl}
+                  size={172}
+                  level="H"
+                  fgColor="#0f172a"
+                  bgColor="#ffffff"
+                />
+              </div>
+              <p className="mt-3 font-outfit font-bold text-xs tracking-wide uppercase text-dark">
+                Scan for Drug Licence &amp; Weekly Stock
+              </p>
+              <p className="mt-1 text-[10px] font-mono text-gray-500 break-all max-w-[260px]">
                 {targetUrl}
-              </span>
-            </div>
-
-            {/* Mandatory Details */}
-            <div className="bg-primary-50 rounded-2xl p-3.5 text-left text-xs text-gray-700 space-y-1.5 mb-3">
-              <p>
-                <span className="font-semibold text-primary-700">Licence Holder:</span>{' '}
-                {storeConfig.fsda.licenceHolder}
-              </p>
-              <p>
-                <span className="font-semibold text-primary-700">Form 20 / 21:</span>{' '}
-                {storeConfig.fsda.form20LicenceNo} | {storeConfig.fsda.form21LicenceNo}
-              </p>
-              <p>
-                <span className="font-semibold text-primary-700">Pharmacist:</span>{' '}
-                {storeConfig.fsda.pharmacist.name} ({storeConfig.fsda.pharmacist.uppcRegNo})
               </p>
             </div>
 
-            <div className="text-[11px] text-gray-500 space-y-1">
-              <p className="inline-flex items-center justify-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0" />
+            {/* Structured Regulatory Details Table */}
+            <div className="border-t border-gray-200 text-left divide-y divide-gray-200 text-[11px]">
+              <div className="grid grid-cols-3 px-4 py-2.5">
+                <span className="text-gray-500 font-medium">Licence Holder</span>
+                <span className="col-span-2 font-semibold text-dark text-right">
+                  {storeConfig.fsda.licenceHolder}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 px-4 py-2.5">
+                <span className="text-gray-500 font-medium">Form 20 / 21</span>
+                <span className="col-span-2 font-mono text-[10px] font-semibold text-dark text-right">
+                  {storeConfig.fsda.form20LicenceNo}
+                  <br />
+                  {storeConfig.fsda.form21LicenceNo}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 px-4 py-2.5">
+                <span className="text-gray-500 font-medium">Pharmacist</span>
+                <span className="col-span-2 font-semibold text-dark text-right">
+                  {storeConfig.fsda.pharmacist.name}
+                  <span className="block font-mono text-[10px] font-normal text-gray-500">
+                    {storeConfig.fsda.pharmacist.uppcRegNo}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom Address & Contact Strip */}
+            <div className="bg-gray-100 border-t border-gray-200 px-4 py-3 text-[11px] text-gray-700 space-y-1">
+              <p className="flex items-center justify-center gap-1.5 leading-snug">
+                <MapPin className="w-3.5 h-3.5 text-primary-600 shrink-0" />
                 <span>{storeConfig.address.fullAddress}</span>
               </p>
-              <p className="flex items-center justify-center gap-1 font-medium text-primary-700">
-                <Phone className="w-3.5 h-3.5 shrink-0" />
-                <span>WhatsApp / Call: {storeConfig.displayPhone}</span>
+              <p className="flex items-center justify-center gap-1.5 font-semibold text-dark">
+                <Phone className="w-3.5 h-3.5 text-primary-600 shrink-0" />
+                <span>Call / WhatsApp: {storeConfig.displayPhone}</span>
               </p>
             </div>
           </div>
         </div>
 
         {/* Action Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-end gap-3">
+        <div className="px-5 py-3.5 border-t border-gray-200 bg-white flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-200 transition-colors"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition-colors"
           >
             Close
           </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="btn-primary text-sm py-2.5 px-5"
+            className="btn-primary text-xs py-2.5 px-5 rounded-xl"
           >
             <Printer className="w-4 h-4" />
             <span>Print Standee</span>

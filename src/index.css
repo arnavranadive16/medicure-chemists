@@ -113,11 +113,12 @@
     inset: 0 !important;
     margin: auto !important;
     width: 100% !important;
-    max-width: 480px !important;
+    max-width: 440px !important;
     height: fit-content !important;
     box-shadow: none !important;
-    border: 2px solid #4338ca !important;
+    border: 2px solid #0f172a !important;
     background: #ffffff !important;
-    padding: 24px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }
