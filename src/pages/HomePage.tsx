@@ -163,8 +163,12 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Clean Editorial Storefront & Service Ledger Card */}
-            <div className="w-full mt-2 lg:mt-0">
-              <div className="bg-white rounded-3xl border border-gray-200/90 shadow-xl overflow-hidden">
+            <div className="relative w-full mt-2 lg:mt-0">
+              <div
+                className="hidden sm:block absolute -inset-2 translate-x-2 translate-y-2 rounded-tl-[2.75rem] rounded-tr-2xl rounded-bl-2xl rounded-br-[2.75rem] bg-gradient-to-br from-primary-200/50 to-cyan-200/50 border border-indigo-200/60 pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="relative bg-white rounded-tl-[2.75rem] rounded-tr-2xl rounded-bl-2xl rounded-br-[2.75rem] border border-gray-200/90 shadow-xl overflow-hidden">
                 {/* Storefront Header Bar */}
                 <div className="bg-dark text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -326,44 +330,47 @@ export default function HomePage() {
               return (
                 <RevealOnScroll key={card.id} delayMs={index * 90}>
                   <div
-                    className={`h-full rounded-3xl bg-white shadow-card border border-gray-100 ${card.borderHover} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6 flex flex-col`}
+                    className={`h-full rounded-tl-[2rem] rounded-tr-lg rounded-bl-lg rounded-br-[2rem] bg-white shadow-card border border-gray-100 ${card.borderHover} hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col`}
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <div
-                        className={`w-12 h-12 rounded-2xl ${card.accentBg} ${card.accentText} flex items-center justify-center`}
-                      >
-                        <Icon className="w-6 h-6" />
+                    <div className="h-1.5 w-full bg-gradient-to-r from-primary-500 to-cyan-500 opacity-85" />
+                    <div className="p-6 flex flex-col flex-1">
+                      <div className="flex items-center justify-between mb-4">
+                        <div
+                          className={`w-12 h-12 rounded-full ${card.accentBg} ${card.accentText} flex items-center justify-center ring-4 ring-gray-50`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`text-[11px] font-bold px-3 py-1 rounded-full ${card.accentBg} ${card.accentText}`}
+                        >
+                          {card.badge}
+                        </span>
                       </div>
-                      <span
-                        className={`text-[11px] font-bold px-3 py-1 rounded-full ${card.accentBg} ${card.accentText}`}
-                      >
-                        {card.badge}
-                      </span>
-                    </div>
 
-                    <h3 className="font-outfit font-bold text-lg text-dark mb-1">{card.title}</h3>
-                    <p className="text-xs font-semibold text-primary-600 mb-2.5">{card.subtitle}</p>
-                    <p className="text-sm text-gray-500 leading-relaxed mb-5 flex-1">
-                      {card.description}
-                    </p>
+                      <h3 className="font-outfit font-bold text-lg text-dark mb-1">{card.title}</h3>
+                      <p className="text-xs font-semibold text-primary-600 mb-2.5">{card.subtitle}</p>
+                      <p className="text-sm text-gray-500 leading-relaxed mb-5 flex-1">
+                        {card.description}
+                      </p>
 
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
-                      <a
-                        href={buildWhatsAppUrl(card.whatsappQuery)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-semibold text-green-600 hover:text-green-700 inline-flex items-center gap-1"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        <span>WhatsApp Enquiry</span>
-                      </a>
-                      <Link
-                        to="/stock"
-                        className="text-xs font-semibold text-primary-600 hover:text-primary-700 inline-flex items-center gap-0.5"
-                      >
-                        <span>Stock</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <a
+                          href={buildWhatsAppUrl(card.whatsappQuery)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-green-600 hover:text-green-700 inline-flex items-center gap-1"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>WhatsApp Enquiry</span>
+                        </a>
+                        <Link
+                          to="/stock"
+                          className="text-xs font-semibold text-primary-600 hover:text-primary-700 inline-flex items-center gap-0.5"
+                        >
+                          <span>Stock</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </RevealOnScroll>
@@ -403,7 +410,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-12 gap-6 items-stretch">
             {/* Store Location Card */}
             <RevealOnScroll className="lg:col-span-6" delayMs={60}>
-              <div className="h-full rounded-3xl bg-white shadow-card border border-gray-100 hover:shadow-xl hover:border-green-200 transition-all duration-300 flex flex-col overflow-hidden">
+              <div className="h-full rounded-tl-[2.25rem] rounded-tr-xl rounded-bl-xl rounded-br-[2.25rem] bg-white shadow-card border border-gray-100 hover:shadow-xl hover:border-primary-200 transition-all duration-300 flex flex-col overflow-hidden">
                 <div className="relative aspect-video bg-gradient-to-br from-primary-600 via-primary-700 to-dark p-6 flex flex-col justify-between text-white">
                   <div className="flex items-center justify-between gap-2">
                     <span className="bg-white/95 backdrop-blur-sm shadow-sm rounded-full px-3 py-1 text-[10px] font-bold text-primary-700 uppercase tracking-wider">
@@ -454,16 +461,16 @@ export default function HomePage() {
                       href={storeConfig.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-green-600 hover:text-green-700 font-semibold text-sm"
+                      className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs px-4 py-2 rounded-full transition-colors"
                     >
-                      <Navigation className="w-4 h-4" />
+                      <Navigation className="w-3.5 h-3.5" />
                       <span>Get Directions</span>
                     </a>
                     <a
                       href={storeConfig.telHref}
-                      className="inline-flex items-center gap-1.5 text-primary-600 hover:text-primary-700 font-semibold text-sm"
+                      className="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-primary-700 font-semibold text-xs px-4 py-2 rounded-full transition-colors"
                     >
-                      <Phone className="w-4 h-4" />
+                      <Phone className="w-3.5 h-3.5" />
                       <span>Call Store</span>
                     </a>
                   </div>
@@ -473,7 +480,7 @@ export default function HomePage() {
 
             {/* Order with Prescription Upload Box */}
             <RevealOnScroll className="lg:col-span-6" delayMs={140}>
-              <div className="h-full rounded-3xl bg-gradient-to-br from-primary-50 to-cyan-50 p-6 sm:p-8 flex flex-col justify-center">
+              <div className="h-full rounded-tl-xl rounded-tr-[2.25rem] rounded-bl-[2.25rem] rounded-br-xl bg-gradient-to-br from-primary-50 to-cyan-50 p-6 sm:p-8 flex flex-col justify-center">
                 <div className="text-center mb-5">
                   <p className="text-xs font-semibold uppercase tracking-widest text-primary-500 mb-1">
                     QUICK PRESCRIPTION ORDER
@@ -567,11 +574,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 3 Translucent Square Tiles */}
+            {/* 3 Translucent Chamfered Tiles */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full lg:w-auto shrink-0">
               <Link
                 to="/fsda"
-                className="h-28 sm:w-32 sm:h-32 rounded-2xl border border-white/10 bg-gradient-to-br from-primary-500/20 to-cyan-500/20 p-3 flex flex-col items-center justify-center text-center hover:border-white/30 hover:-translate-y-1 transition-all"
+                className="h-28 sm:w-32 sm:h-32 rounded-tl-3xl rounded-tr-lg rounded-bl-lg rounded-br-3xl border border-white/15 bg-gradient-to-br from-primary-500/25 to-cyan-500/25 p-3 flex flex-col items-center justify-center text-center hover:border-white/40 hover:-translate-y-1 transition-all"
               >
                 <ShieldCheck className="w-7 h-7 text-indigo-300 mb-2" />
                 <span className="font-outfit font-bold text-xs text-white">Form 20 &amp; 21</span>
@@ -580,7 +587,7 @@ export default function HomePage() {
 
               <Link
                 to="/stock"
-                className="h-28 sm:w-32 sm:h-32 rounded-2xl border border-white/10 bg-gradient-to-br from-teal-500/20 to-emerald-500/20 p-3 flex flex-col items-center justify-center text-center hover:border-white/30 hover:-translate-y-1 transition-all"
+                className="h-28 sm:w-32 sm:h-32 rounded-tl-3xl rounded-tr-lg rounded-bl-lg rounded-br-3xl border border-white/15 bg-gradient-to-br from-teal-500/25 to-emerald-500/25 p-3 flex flex-col items-center justify-center text-center hover:border-white/40 hover:-translate-y-1 transition-all"
               >
                 <Activity className="w-7 h-7 text-teal-300 mb-2" />
                 <span className="font-outfit font-bold text-xs text-white">Weekly Stock</span>
@@ -589,7 +596,7 @@ export default function HomePage() {
 
               <Link
                 to="/fsda"
-                className="h-28 sm:w-32 sm:h-32 rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 p-3 flex flex-col items-center justify-center text-center hover:border-white/30 hover:-translate-y-1 transition-all"
+                className="h-28 sm:w-32 sm:h-32 rounded-tl-3xl rounded-tr-lg rounded-bl-lg rounded-br-3xl border border-white/15 bg-gradient-to-br from-indigo-500/25 to-violet-500/25 p-3 flex flex-col items-center justify-center text-center hover:border-white/40 hover:-translate-y-1 transition-all"
               >
                 <QrCode className="w-7 h-7 text-violet-300 mb-2" />
                 <span className="font-outfit font-bold text-xs text-white">QR Standee</span>
@@ -621,7 +628,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-6">
             {customerReviews.map((review, index) => (
               <RevealOnScroll key={review.name} delayMs={index * 100}>
-                <div className="h-full bg-white rounded-3xl p-6 shadow-card border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div className="h-full bg-white rounded-tl-3xl rounded-tr-3xl rounded-br-3xl rounded-bl-md p-6 shadow-card border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">

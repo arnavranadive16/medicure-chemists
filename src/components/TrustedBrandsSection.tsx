@@ -83,7 +83,7 @@ export default function TrustedBrandsSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group px-4 py-4 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl hover:border-primary-300 hover:-translate-y-1 transition-all duration-200 min-w-[108px] sm:min-w-[114px] flex flex-col items-center justify-center gap-2.5 text-center"
+                className="group px-4 py-4 rounded-tl-2xl rounded-tr-lg rounded-bl-lg rounded-br-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl hover:border-primary-300 hover:-translate-y-1 transition-all duration-200 min-w-[108px] sm:min-w-[114px] flex flex-col items-center justify-center gap-2.5 text-center"
               >
                 <BrandVisual brand={brand} />
                 <span className="text-xs font-semibold text-gray-600 group-hover:text-primary-700 transition-colors">
