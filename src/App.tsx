@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileBottomBar from './components/MobileBottomBar';
@@ -29,7 +29,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/fsda" element={<FsdaPage />} />
             <Route path="/stock" element={<StockPage />} />
-            <Route path="/fsda-stock" element={<Navigate to="/fsda" replace />} />
+            <Route path="/fsda-stock" element={<FsdaPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage />} />

@@ -12,8 +12,8 @@ export default function QrStandeeModal({ isOpen, onClose }: QrStandeeModalProps)
 
   const targetUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/fsda`
-      : 'https://medicurechemists.in/fsda';
+      ? `${window.location.origin}/fsda-stock`
+      : '/fsda-stock';
 
   const handlePrint = () => {
     window.print();
