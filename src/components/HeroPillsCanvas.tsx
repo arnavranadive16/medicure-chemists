@@ -43,19 +43,19 @@ export default function HeroPillsCanvas() {
     let pills: Pill[] = [];
 
     const createPills = (w: number, h: number): Pill[] => {
-      const count = w < 768 ? 14 : 24;
+      const count = w < 768 ? 5 : 6;
       return Array.from({ length: count }, (_, i) => {
-        const depth = 0.55 + Math.random() * 0.75;
+        const depth = 0.65 + Math.random() * 0.55;
         const [colorA, colorB] = PALETTE[i % PALETTE.length];
         return {
-          x: Math.random() * w,
+          x: ((i + 0.5) / count) * w + (Math.random() - 0.5) * 60,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35 * depth,
-          vy: (-0.18 - Math.random() * 0.32) * depth,
+          vx: (Math.random() - 0.5) * 0.25 * depth,
+          vy: (-0.14 - Math.random() * 0.2) * depth,
           angle: Math.random() * Math.PI * 2,
-          vAngle: (Math.random() - 0.5) * 0.009,
-          length: (30 + Math.random() * 20) * depth,
-          radius: (9 + Math.random() * 5) * depth,
+          vAngle: (Math.random() - 0.5) * 0.006,
+          length: (28 + Math.random() * 14) * depth,
+          radius: (8.5 + Math.random() * 3.5) * depth,
           depth,
           colorA,
           colorB,
@@ -168,7 +168,7 @@ export default function HeroPillsCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-60"
     />
   );
 }
