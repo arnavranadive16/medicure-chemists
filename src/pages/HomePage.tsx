@@ -162,109 +162,134 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column Showcase Card + 3 Non-Overlapping Feature Cards */}
-            <div className="relative w-full mt-4 lg:mt-0 space-y-4">
-              <div className="relative">
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-primary-400/20 to-cyan-400/20 rounded-[2.5rem] animate-pulse-glow"
-                  aria-hidden="true"
-                />
-
-                {/* Main Visual Card */}
-                <div className="relative z-10 w-full rounded-[2.5rem] shadow-2xl bg-gradient-to-br from-primary-700 via-primary-600 to-cyan-600 text-white p-7 sm:p-9 flex flex-col justify-between gap-6 overflow-hidden">
-                  <div
-                    className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute -left-10 bottom-10 w-40 h-40 rounded-full bg-cyan-400/20 pointer-events-none"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold px-3.5 py-1.5 rounded-full">
-                      <ShieldCheck className="w-4 h-4 text-teal-300" />
-                      Form 20 &amp; 21 Licensed Pharmacy
-                    </span>
-                    <span className="text-xs font-bold bg-amber-400 text-dark px-3 py-1 rounded-full">
-                      4.5★ Rated
+            {/* Right Column: Clean Editorial Storefront & Service Ledger Card */}
+            <div className="w-full mt-2 lg:mt-0">
+              <div className="bg-white rounded-3xl border border-gray-200/90 shadow-xl overflow-hidden">
+                {/* Storefront Header Bar */}
+                <div className="bg-dark text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                      <img src="/logo.svg" alt="" className="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                      <p className="font-outfit font-bold text-base leading-tight">
+                        {storeConfig.storeName}
+                      </p>
+                      <p className="text-xs text-gray-300">
+                        {storeConfig.address.line1}, {storeConfig.address.sector} • Est.{' '}
+                        {storeConfig.establishedYear}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-xs font-semibold">
+                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    <span>
+                      {storeConfig.googleRating} ({storeConfig.googleReviewCount})
                     </span>
                   </div>
+                </div>
 
-                  {/* Central Pharmacy Showcase Graphic */}
-                  <div className="relative z-10">
-                    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-md">
-                          <img src="/logo.svg" alt="" className="w-8 h-8" />
+                {/* Scannable Counter Directory */}
+                <div className="p-6 space-y-4">
+                  <div className="divide-y divide-gray-100">
+                    <div className="pb-3.5 flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <Pill className="w-4 h-4" />
                         </div>
                         <div>
-                          <p className="font-outfit font-bold text-lg leading-tight">
-                            {storeConfig.storeName}
+                          <p className="font-outfit font-semibold text-sm text-dark">
+                            Cancer (Oncology) &amp; HIV Therapies
                           </p>
-                          <p className="text-xs text-white/80">
-                            Central Market, B-1/2, Sector 50, Noida
+                          <p className="text-xs text-gray-500 mt-0.5">
+                            Specialist prescriptions &amp; temperature-controlled stock
                           </p>
                         </div>
                       </div>
+                      <span className="shrink-0 text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">
+                        Available
+                      </span>
+                    </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                        <div className="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                          <span>Cancer &amp; HIV Rx</span>
+                    <div className="py-3.5 flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-indigo-50 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <Stethoscope className="w-4 h-4" />
                         </div>
-                        <div className="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                          <span>Omron &amp; Accu-Chek</span>
-                        </div>
-                        <div className="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                          <span>BP Testing Counter</span>
-                        </div>
-                        <div className="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                          <span>Baby &amp; Skin Care</span>
+                        <div>
+                          <p className="font-outfit font-semibold text-sm text-dark">
+                            Omron &amp; Accu-Chek Medical Devices
+                          </p>
+                          <p className="text-xs text-gray-500 mt-0.5">
+                            Nebulisers, BP monitors, glucometers &amp; test strips
+                          </p>
                         </div>
                       </div>
+                      <span className="shrink-0 text-[11px] font-semibold bg-indigo-50 text-primary-700 px-2.5 py-1 rounded-full">
+                        In Store
+                      </span>
+                    </div>
+
+                    <div className="pt-3.5 flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-teal-50 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <HeartPulse className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <p className="font-outfit font-semibold text-sm text-dark">
+                            Walk-in BP Check, Nutrition &amp; Skin Care
+                          </p>
+                          <p className="text-xs text-gray-500 mt-0.5">
+                            Ensure, baby essentials &amp; dermatologist skincare
+                          </p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 text-[11px] font-semibold bg-teal-50 text-cyan-700 px-2.5 py-1 rounded-full">
+                        Walk-in
+                      </span>
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/85 border-t border-white/15 pt-4">
-                    <span>Near Noida City Centre Metro</span>
-                    <span className="font-semibold text-white">{storeConfig.timings}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3 White Highlight Cards (cleanly positioned below, zero overlap) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-20">
-                <div className="bg-white rounded-2xl shadow-card p-3.5 flex items-center gap-2.5 border border-gray-100 hover:-translate-y-1 transition-transform">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-lg shrink-0">
-                    💊
-                  </div>
-                  <div>
-                    <p className="font-outfit font-bold text-xs text-dark">Oncology &amp; HIV</p>
-                    <p className="text-[11px] text-gray-500">Specialised Rx care</p>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-2xl shadow-card p-3.5 flex items-center gap-2.5 border border-gray-100 hover:-translate-y-1 transition-transform">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-lg shrink-0">
-                    🩺
-                  </div>
-                  <div>
-                    <p className="font-outfit font-bold text-xs text-dark">Medical Devices</p>
-                    <p className="text-[11px] text-gray-500">Omron &amp; Glucometers</p>
+                  {/* Regulatory Trust Strip */}
+                  <div className="bg-gray-50 border border-gray-200/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <p className="font-semibold text-dark">
+                          UP FSDA Circular {storeConfig.fsda.circularNumber}
+                        </p>
+                        <p className="text-gray-500">
+                          Form 20 &amp; 21 Licensed • Prop. {storeConfig.fsda.licenceHolder}
+                        </p>
+                      </div>
+                    </div>
+                    <Link
+                      to="/fsda"
+                      className="text-xs font-semibold text-primary-600 hover:text-primary-700 inline-flex items-center gap-1 shrink-0"
+                    >
+                      <span>View Licences</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-card p-3.5 flex items-center gap-2.5 border border-gray-100 hover:-translate-y-1 transition-transform">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-lg shrink-0">
-                    ⚡
-                  </div>
-                  <div>
-                    <p className="font-outfit font-bold text-xs text-dark">Same-Day Support</p>
-                    <p className="text-[11px] text-gray-500">Sector 50 &amp; nearby</p>
+                {/* Bottom Store Timings & Directions Bar */}
+                <div className="px-6 py-3.5 bg-indigo-50/50 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-2 font-semibold text-dark">
+                    <span className="w-2 h-2 rounded-full bg-green-500" />
+                    {storeConfig.timings}
+                  </span>
+                  <div className="flex items-center gap-3 text-gray-600">
+                    <span className="hidden sm:inline">{storeConfig.address.landmark}</span>
+                    <a
+                      href={storeConfig.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-primary-600 hover:underline inline-flex items-center gap-1"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Directions</span>
+                    </a>
                   </div>
                 </div>
               </div>
